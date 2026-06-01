@@ -10,7 +10,12 @@ export default function ListaEmpresas({ refreshTrigger, onCargarEmpresa }) {
     fetch(`${apiUrl}/api/empresa`)
       .then(res => res.json())
       .then(data => {
-        setEmpresas(data);
+        if (Array.isArray(data)) {
+          setEmpresas(data);
+        } else {
+          console.error("Respuesta inesperada del servidor:", data);
+          setEmpresas([]);
+        }
         setLoading(false);
       })
       .catch(err => {
